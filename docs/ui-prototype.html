@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品条码扫码查询 UI 原型</title>
+    <style>
+      :root {
+        --bg: #f4f7f6;
+        --surface: #ffffff;
+        --muted: #60736b;
+        --text: #13221d;
+        --line: #d9e4de;
+        --primary: #087f5b;
+        --soft: #e7f5ef;
+        --warning: #fff3d6;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(8, 127, 91, 0.08), transparent 300px),
+          var(--bg);
+        color: var(--text);
+      }
+      .shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 40px;
+      }
+      .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 22px;
+      }
+      .eyebrow {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      h1 {
+        max-width: 760px;
+        margin: 8px 0 10px;
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+      p {
+        margin-top: 0;
+      }
+      .copy {
+        max-width: 760px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .chip {
+        min-height: 36px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 18px;
+      }
+      .panel,
+      .card,
+      .notice {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 18px 46px rgba(20, 44, 36, 0.12);
+      }
+      .panel {
+        padding: 18px;
+      }
+      .head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      h2 {
+        margin: 6px 0 0;
+        font-size: 20px;
+      }
+      .label {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .status {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .camera {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 360px;
+        margin: 16px 0;
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(8, 127, 91, 0.18), rgba(19, 34, 29, 0.72)),
+          #172820;
+        color: white;
+        overflow: hidden;
+      }
+      .scan-box {
+        width: min(72%, 420px);
+        height: 42%;
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        border-radius: 8px;
+      }
+      .beam {
+        position: absolute;
+        width: min(70%, 400px);
+        height: 3px;
+        border-radius: 999px;
+        background: #55efc4;
+        box-shadow: 0 0 20px rgba(85, 239, 196, 0.8);
+      }
+      .actions,
+      .input-row {
+        display: flex;
+        gap: 10px;
+      }
+      button,
+      input {
+        min-height: 44px;
+        border-radius: 8px;
+        font: inherit;
+      }
+      button {
+        border: 0;
+        padding: 0 16px;
+        font-weight: 800;
+      }
+      .primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .secondary {
+        border: 1px solid var(--line);
+        background: #eef4f1;
+      }
+      input {
+        width: 100%;
+        border: 1px solid var(--line);
+        padding: 0 12px;
+      }
+      .form {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .right {
+        display: grid;
+        gap: 16px;
+      }
+      .notice {
+        padding: 14px;
+        box-shadow: none;
+        background: var(--soft);
+      }
+      .product-image {
+        min-height: 250px;
+        background: #eef4f1;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+      .product {
+        padding: 18px;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .meta div {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      dt {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      dd {
+        margin: 6px 0 0;
+        font-weight: 800;
+      }
+      code {
+        display: block;
+        overflow-wrap: anywhere;
+        padding: 12px;
+        border-radius: 8px;
+        background: #10241d;
+        color: #d9fff0;
+      }
+      @media (max-width: 920px) {
+        .top {
+          display: block;
+        }
+        .chips {
+          justify-content: flex-start;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 620px) {
+        .shell {
+          width: calc(100% - 20px);
+        }
+        .camera {
+          min-height: 280px;
+        }
+        .actions,
+        .input-row {
+          flex-wrap: wrap;
+        }
+        button {
+          flex: 1 1 150px;
+        }
+        .meta {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="top">
+        <div>
+          <div class="eyebrow">ApiZero 商品条码查询 Demo</div>
+          <h1>浏览器扫码，立刻补全商品资料</h1>
+          <p class="copy">
+            摄像头在本地识别 EAN/UPC 条码，接口返回商品名、品牌、规格、厂商和图片。
+          </p>
+        </div>
+        <div class="chips">
+          <span class="chip">匿名可试用</span>
+          <span class="chip">图片跨域友好</span>
+          <span class="chip">API 文档</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="head">
+            <div>
+              <div class="label">扫码区</div>
+              <h2>摄像头识别商品条码</h2>
+            </div>
+            <span class="status">正在扫描</span>
+          </div>
+          <div class="camera">
+            <div class="scan-box"></div>
+            <div class="beam"></div>
+          </div>
+          <div class="actions">
+            <button class="primary">开启摄像头</button>
+            <button class="secondary">暂停扫描</button>
+            <button class="secondary">重新扫描</button>
+          </div>
+          <div class="form">
+            <strong>手动输入条码</strong>
+            <div class="input-row">
+              <input value="6921168509256" />
+              <button class="primary">查询</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right">
+          <div class="notice">
+            <strong>查询成功</strong>
+            <p>已返回农夫山泉 饮用天然水550ml。</p>
+          </div>
+          <div class="card">
+            <div class="product-image">商品图片区域</div>
+            <div class="product">
+              <div class="label">查询结果</div>
+              <h2>农夫山泉 饮用天然水550ml</h2>
+              <dl class="meta">
+                <div><dt>品牌</dt><dd>农夫山泉</dd></div>
+                <div><dt>规格</dt><dd>550ml</dd></div>
+                <div><dt>厂商</dt><dd>农夫山泉股份有限公司</dd></div>
+                <div><dt>参考价</dt><dd>¥1.50</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="label">调用信息</div>
+            <h2>ApiZero Barcode Lookup</h2>
+            <code>https://v1.apizero.cn/api/barcode-lookup</code>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
